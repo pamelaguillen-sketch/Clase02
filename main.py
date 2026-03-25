@@ -1,6 +1,15 @@
 from fastapi import FastAPI
 from datetime import datetime
+from routes.servicios import router as router_servicios
+from routes.auth import router as router_auth
+from routes.mascotas import router as router_mascotas
+
 app = FastAPI()
+
+# Incluir los routers
+app.include_router(router_servicios)
+app.include_router(router_auth)
+app.include_router(router_mascotas)
 
 @app.get("/")
 def saludar():
@@ -17,23 +26,6 @@ def dame_la_hora():
         "fecha": ahora.strftime("%Y-%m-%d"),
         "hora": ahora.strftime("%H:%M:%S"),
         "iso": ahora.isoformat()
-    }
-
-servicios_db = [
-    {"nombre": "consulta", "precio": 50},
-    {"nombre": "baño", "precio": 60},
-    {"nombre": "corte", "precio": 100}
-]
-@app.get("/servicios")
-def listar_servicios():
-    return {
-        "servicios": servicios_db
-    }
-@app.post("/agregar-servicio")
-def agregar_servicio(nuevo: dict):
-    servicios_db.append(nuevo)
-    return {
-        "mensaje": "¡Servicio guardado!"
     }
 
 
